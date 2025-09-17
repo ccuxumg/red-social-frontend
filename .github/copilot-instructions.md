@@ -1,0 +1,3 @@
+<!-- Use this file to provide workspace-specific custom instructions to Copilot. For more details, visit https://code.visualstudio.com/docs/copilot/copilot-customization#_use-a-githubcopilotinstructionsmd-file -->
+
+Este proyecto es un frontend para una red social usando React, Vite, TypeScript y SWC. Utiliza axios para llamadas a la API, react-router-dom para enrutamiento, react-hook-form para formularios, jwt-decode para manejo de tokens y MUI para la interfaz de usuario. El objetivo principal es conectar con la API REST del backend y manejar autenticación JWT, registro y login de usuarios, así como rutas protegidas.

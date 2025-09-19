@@ -1,9 +1,9 @@
 import { useForm } from 'react-hook-form';
-import { TextField, Button, Box, Typography, Container, Paper } from '@mui/material';
-import InstagramIcon from '@mui/icons-material/Instagram';
-import axios from 'axios';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import axios from 'axios';
+import '../styles/login.css';
+import logoPng from '../assets/logo_red.png';
 
 interface LoginForm {
   email: string;
@@ -30,39 +30,59 @@ export default function Login() {
   };
 
   return (
-    <Container maxWidth="xs">
-      <Paper elevation={3} sx={{ p: 4, mt: 8, borderRadius: 3 }}>
-        <Box display="flex" flexDirection="column" alignItems="center">
-          <InstagramIcon color="primary" sx={{ fontSize: 48, mb: 2 }} />
-          <Typography variant="h5" fontWeight={700} mb={2}>Iniciar sesión</Typography>
-          <form onSubmit={handleSubmit(onSubmit)} style={{ width: '100%' }}>
-            <TextField
-              label="Email"
-              fullWidth
-              margin="normal"
-              {...register('email', { required: 'Email requerido' })}
-              error={!!errors.email}
-              helperText={errors.email?.message}
-            />
-            <TextField
-              label="Contraseña"
-              type="password"
-              fullWidth
-              margin="normal"
-              {...register('password', { required: 'Contraseña requerida' })}
-              error={!!errors.password}
-              helperText={errors.password?.message}
-            />
-            {errorMsg && <Typography color="error" mt={1}>{errorMsg}</Typography>}
-            <Button type="submit" variant="contained" color="primary" fullWidth sx={{ mt: 2 }}>
-              Entrar
-            </Button>
-          </form>
-          <Typography mt={2} fontSize={14}>
-            ¿No tienes cuenta? <a href="/register">Regístrate</a>
-          </Typography>
-        </Box>
-      </Paper>
-    </Container>
+    <div className="login-background">
+      {/* Branding superior */}
+      <div className="login-brand">
+        <img src={logoPng} alt="Logo Red Social" />
+        <h1>Red Social</h1>
+      </div>
+
+      {/* Card con el formulario */}
+      <div className="login-card" role="form" aria-labelledby="login-title">
+        <h2 id="login-title">Iniciar sesión</h2>
+
+        <form onSubmit={handleSubmit(onSubmit)}>
+          {/* Label oculto para accesibilidad */}
+          <label htmlFor="email" className="visually-hidden">Correo electrónico</label>
+          <input
+            id="email"
+            type="email"
+            placeholder="Email"
+            aria-label="Correo electrónico"
+            className="login-input"
+            {...register('email', { required: 'Email requerido' })}
+          />
+          {errors.email && <p className="login-error">{errors.email.message}</p>}
+
+          <label htmlFor="password" className="visually-hidden">Contraseña</label>
+          <input
+            id="password"
+            type="password"
+            placeholder="Contraseña"
+            aria-label="Contraseña"
+            className="login-input"
+            {...register('password', { required: 'Contraseña requerida' })}
+          />
+          {errors.password && <p className="login-error">{errors.password.message}</p>}
+
+          {errorMsg && <p className="login-error">{errorMsg}</p>}
+
+          <button
+            type="submit"
+            className="login-button"
+            aria-label="Entrar a la aplicación"
+          >
+            Entrar
+          </button>
+        </form>
+
+        <p className="login-footer">
+          ¿No tienes cuenta?{" "}
+          <a href="/register" aria-label="Ir a la página de registro">
+            Regístrate
+          </a>
+        </p>
+      </div>
+    </div>
   );
 }

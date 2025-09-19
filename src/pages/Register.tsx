@@ -1,8 +1,10 @@
 import { useForm } from 'react-hook-form';
-import { TextField, Button, Box, Typography, Container, Paper } from '@mui/material';
-import InstagramIcon from '@mui/icons-material/Instagram';
-import axios from 'axios';
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import axios from 'axios';
+import '../styles/register.css';
+import logoPng from '../assets/logo_red.png';
+import bgImage from '../assets/login-bg.jpeg'; // la misma que en login
 
 interface RegisterForm {
   name: string;
@@ -16,6 +18,7 @@ export default function Register() {
   const { register, handleSubmit, formState: { errors } } = useForm<RegisterForm>();
   const [errorMsg, setErrorMsg] = useState('');
   const [successMsg, setSuccessMsg] = useState('');
+  const navigate = useNavigate();
 
   const onSubmit = async (data: RegisterForm) => {
     try {
@@ -29,62 +32,72 @@ export default function Register() {
   };
 
   return (
-    <Container maxWidth="xs">
-      <Paper elevation={3} sx={{ p: 4, mt: 8, borderRadius: 3 }}>
-        <Box display="flex" flexDirection="column" alignItems="center">
-          <InstagramIcon color="primary" sx={{ fontSize: 48, mb: 2 }} />
-          <Typography variant="h5" fontWeight={700} mb={2}>Registrarse</Typography>
-          <form onSubmit={handleSubmit(onSubmit)} style={{ width: '100%' }}>
-            <TextField
-              label="Nombre"
-              fullWidth
-              margin="normal"
+    <div className="register-background">
+      {/* Contenedor principal dividido */}
+      <div className="register-container">
+        
+        {/* Lado izquierdo: Imagen */}
+        <div className="register-image">
+          <img src={bgImage} alt="Background" />
+          <div className="register-overlay">
+            <h2>Captura tus momentos,<br />crea recuerdos</h2>
+          </div>
+        </div>
+
+        {/* Lado derecho: Formulario */}
+        <div className="register-form">
+          <div className="register-brand">
+            <img src={logoPng} alt="Logo" />
+            <h1>Red Social</h1>
+          </div>
+
+          <h2>Crear cuenta</h2>
+          <form onSubmit={handleSubmit(onSubmit)}>
+            <input
+              type="text"
+              placeholder="Nombre"
               {...register('name', { required: 'Nombre requerido' })}
-              error={!!errors.name}
-              helperText={errors.name?.message}
             />
-            <TextField
-              label="Apellido"
-              fullWidth
-              margin="normal"
+            {errors.name && <p className="error">{errors.name.message}</p>}
+
+            <input
+              type="text"
+              placeholder="Apellido"
               {...register('surname')}
             />
-            <TextField
-              label="Nick"
-              fullWidth
-              margin="normal"
+
+            <input
+              type="text"
+              placeholder="Nick"
               {...register('nick', { required: 'Nick requerido' })}
-              error={!!errors.nick}
-              helperText={errors.nick?.message}
             />
-            <TextField
-              label="Email"
-              fullWidth
-              margin="normal"
+            {errors.nick && <p className="error">{errors.nick.message}</p>}
+
+            <input
+              type="email"
+              placeholder="Email"
               {...register('email', { required: 'Email requerido' })}
-              error={!!errors.email}
-              helperText={errors.email?.message}
             />
-            <TextField
-              label="Contraseña"
+            {errors.email && <p className="error">{errors.email.message}</p>}
+
+            <input
               type="password"
-              fullWidth
-              margin="normal"
+              placeholder="Contraseña"
               {...register('password', { required: 'Contraseña requerida' })}
-              error={!!errors.password}
-              helperText={errors.password?.message}
             />
-            {errorMsg && <Typography color="error" mt={1}>{errorMsg}</Typography>}
-            {successMsg && <Typography color="primary" mt={1}>{successMsg}</Typography>}
-            <Button type="submit" variant="contained" color="primary" fullWidth sx={{ mt: 2 }}>
-              Registrarse
-            </Button>
+            {errors.password && <p className="error">{errors.password.message}</p>}
+
+            {errorMsg && <p className="error">{errorMsg}</p>}
+            {successMsg && <p className="success">{successMsg}</p>}
+
+            <button type="submit" className="register-button">Registrarse</button>
           </form>
-          <Typography mt={2} fontSize={14}>
+
+          <p className="register-footer">
             ¿Ya tienes cuenta? <a href="/login">Inicia sesión</a>
-          </Typography>
-        </Box>
-      </Paper>
-    </Container>
+          </p>
+        </div>
+      </div>
+    </div>
   );
 }

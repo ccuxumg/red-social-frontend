@@ -1,0 +1,63 @@
+/* Fondo y estructura del header */
+.header {
+  width: 100%;
+  background: linear-gradient(135deg, #1E2E4F, #31487A);
+  color: #fff;
+  padding: 12px 40px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+/* Contenedor del contenido */
+.header-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Branding */
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.header-logo {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid #8FB3E2;
+  background: #fff;
+  padding: 4px;
+}
+.header-brand h1 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #D9E1F1;
+}
+
+/* Navegación */
+.header-nav {
+  display: flex;
+  gap: 20px;
+}
+.header-nav a {
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #D9E1F1;
+  transition: all 0.3s ease;
+}
+.header-nav a:hover {
+  color: #8FB3E2;
+}
+.header-nav .logout {
+  color: #d9e1f1;
+  font-weight: 600;
+}
+.header-nav .logout:hover {
+  color: #d9e1f1;
+}

@@ -1,15 +1,23 @@
-import { Container, Typography, Paper, Box } from '@mui/material';
+import '../styles/dashboard.css';
 
 export default function Dashboard() {
   return (
-    <Container maxWidth="sm">
-      <Paper elevation={3} sx={{ p: 4, mt: 8, borderRadius: 3 }}>
-        <Box display="flex" flexDirection="column" alignItems="center">
-          <Typography variant="h3" fontWeight={700} mb={2} color="primary">
-            Bienvenido a red social
-          </Typography>
-        </Box>
-      </Paper>
-    </Container>
+    <div className="dashboard-background">
+      <div className="dashboard-container">
+        <h1>
+          Bienvenido a <span>Red Social</span>
+        </h1>
+        <p>Tu espacio para conectar y compartir momentos</p>
+
+        <div className="dashboard-card">
+          <h2>Comienza tu experiencia</h2>
+          <p>Aquí podrás ver publicaciones, amigos y mucho más.</p>
+          <button>Explorar</button>
+        </div>
+      </div>
+    </div>
   );
 }
+
+
+

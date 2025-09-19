@@ -1,0 +1,165 @@
+/* 🌌 Fondo con imagen y overlay */
+.login-background {
+  min-height: 100vh;
+  min-width: 100vw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  background: url('../assets/login-bg.jpeg') no-repeat center center fixed;
+  background-size: cover;
+
+  font-family: 'Poppins', sans-serif;
+  padding: 2rem;
+  box-sizing: border-box;
+  position: relative;
+  z-index: 0;
+}
+
+.login-background::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(49, 72, 122, 0.85) 0%,
+    rgba(143, 179, 226, 0.5) 70%,
+    rgba(217, 225, 241, 0.4) 100%
+  );
+  z-index: -1;
+}
+
+/* Branding */
+.login-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 2.5rem; /* más aire */
+}
+
+.login-brand img {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  padding: 4px;
+  background: linear-gradient(135deg, #31487A, #8FB3E2);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.login-brand h1 {
+  font-size: 1.6rem;
+  color: #D9E1F1;
+  font-weight: 700;
+  margin-top: 0.8rem;
+}
+
+/* 🪟 Card con glassmorphism */
+.login-card {
+  padding: 2.5rem;
+  border-radius: 20px;
+  background: rgba(30, 46, 79, 0.85); /* más transparente */
+  backdrop-filter: blur(16px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+  color: #D9E1F1;
+}
+
+/* Título */
+.login-card h2 {
+  margin-bottom: 1.8rem;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+/* Inputs */
+.login-input {
+  margin: 12px 0;
+  border-radius: 12px;
+  border: 1px solid #8FB3E2;
+  padding: 12px;
+  width: 100%;
+  outline: none;
+  transition: 0.3s;
+  font-size: 15px;
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #D9E1F1;
+}
+
+.login-input::placeholder {
+  color: #D9E1F1;
+  opacity: 0.7;
+}
+
+.login-input:focus {
+  border-color: #8FB3E2;
+  box-shadow: 0 0 8px rgba(143, 179, 226, 0.6);
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+/* Botón */
+.login-button {
+  margin-top: 20px;
+  padding: 12px;
+  width: 100%;
+  border: none;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 16px;
+  color: white;
+  cursor: pointer;
+  background: linear-gradient(90deg, #31487A, #1E2E4F);
+  transition: transform 0.2s, background 0.3s, box-shadow 0.3s;
+}
+
+.login-button:hover {
+  transform: scale(1.05);
+  background: linear-gradient(90deg, #1E2E4F, #31487A);
+  box-shadow: 0 4px 15px rgba(143, 179, 226, 0.5);
+}
+
+/* Errores */
+.login-error {
+  color: #ff7b7b;
+  font-size: 13px;
+  margin: 5px 0;
+  text-align: left;
+}
+
+/* Footer */
+.login-footer {
+  margin-top: 18px;
+  font-size: 14px;
+  color: #D9E1F1;
+}
+
+.login-footer a {
+  color: #8FB3E2;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.login-footer a:hover {
+  text-decoration: underline;
+  color: #ffffff;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+

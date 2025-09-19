@@ -1,17 +1,25 @@
-import { AppBar, Toolbar, Typography, Box } from '@mui/material';
-import InstagramIcon from '@mui/icons-material/Instagram';
+import "../styles/header.css";
+import logoPng from "../assets/logo_red.png";
 
 export default function Header() {
   return (
-    <AppBar position="static" color="inherit" elevation={1}>
-      <Toolbar>
-        <Box display="flex" alignItems="center">
-          <InstagramIcon color="primary" sx={{ fontSize: 32, mr: 1 }} />
-          <Typography variant="h6" fontWeight={700} color="primary">
-            Red Social
-          </Typography>
-        </Box>
-      </Toolbar>
-    </AppBar>
+    <header className="header">
+      <div className="header-container">
+        {/* Logo + Nombre */}
+        <div className="header-brand">
+          <img src={logoPng} alt="Logo" className="header-logo" />
+          <h1>Red Social</h1>
+        </div>
+
+        {/* Menú de navegación */}
+        <nav className="header-nav">
+          <a href="/dashboard">Inicio</a>
+          <a href="#">Amigos</a>
+          <a href="#">Publicaciones</a>
+          <a href="#">Perfil</a>
+          <a href="/login" className="logout">Salir</a>
+        </nav>
+      </div>
+    </header>
   );
 }

@@ -1,0 +1,204 @@
+/* Fondo general */
+.register-background {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #192338; /* color base de tu paleta */
+}
+
+/* Contenedor principal dividido */
+.register-container {
+  display: flex;
+  width: 90%;
+  max-width: 1100px;
+  min-height: 600px;
+  height: 80vh;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+}
+
+/* Lado izquierdo con imagen */
+.register-image {
+  flex: 1.1;
+  position: relative;
+}
+.register-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.register-overlay {
+  position: absolute;
+  bottom: 30px;
+  left: 30px;
+  color: white;
+  font-size: 1.5rem;
+  font-style: italic;
+  font-weight: 300;
+  text-shadow: 0 4px 10px rgba(0,0,0,0.6);
+}
+
+/* Lado derecho con el formulario */
+.register-form {
+  flex: 0.9;
+  background: rgba(30, 46, 79, 0.95);
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  color: #fff;
+}
+
+/* Branding */
+.register-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+.register-brand img {
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  border: 2px solid #8FB3E2;
+  background: #fff;
+  padding: 5px;
+}
+
+/* Inputs */
+.register-form input {
+  width: 100%;
+  margin: 10px 0;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #8FB3E2;
+  outline: none;
+  font-size: 14px;
+  background: rgba(25, 35, 56, 0.7);
+  backdrop-filter: blur(6px);
+  color: #fff;
+}
+.register-form input::placeholder {
+  color: #D9E1F1;
+}
+
+/* Botón */
+.register-button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 15px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #31487A, #1E2E4F);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.register-button:hover {
+  background: linear-gradient(135deg, #1E2E4F, #192338);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+}
+
+/* Errores y mensajes */
+.error {
+  font-size: 13px;
+  color: #ff6b6b;
+  margin-top: -5px;
+  margin-bottom: 10px;
+}
+.success {
+  font-size: 13px;
+  color: #4caf50;
+  margin-top: -5px;
+  margin-bottom: 10px;
+}
+
+/* Footer */
+.register-footer {
+  text-align: center;
+  margin-top: 15px;
+  font-size: 14px;
+  color: #D9E1F1;
+}
+.register-footer a {
+  color: #8FB3E2;
+  text-decoration: none;
+  font-weight: 600;
+}
+.register-footer a:hover {
+  text-decoration: underline;
+}
+
+/* =====================
+   Responsive Design
+   ===================== */
+
+/* Tablets y pantallas medianas */
+@media (max-width: 992px) {
+  .register-container {
+    flex-direction: column;
+    height: auto;
+    max-width: 700px;
+  }
+
+  .register-image {
+    height: 250px;
+  }
+
+  .register-image img {
+    object-fit: cover;
+    height: 100%;
+  }
+
+  .register-form {
+    padding: 30px;
+  }
+}
+
+/* Móviles */
+@media (max-width: 600px) {
+  .register-container {
+    flex-direction: column;
+    width: 95%;
+    height: auto;
+  }
+
+  .register-image {
+    height: 200px;
+  }
+
+  .register-overlay {
+    font-size: 1.2rem;
+    bottom: 15px;
+    left: 20px;
+  }
+
+  .register-form {
+    padding: 20px;
+    border-radius: 0 0 15px 15px;
+  }
+
+  .register-brand h1 {
+    font-size: 1.5rem;
+  }
+
+  .register-form h2 {
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+  }
+
+  .register-form input {
+    font-size: 13px;
+    padding: 10px;
+  }
+
+  .register-button {
+    font-size: 14px;
+    padding: 10px;
+  }
+}

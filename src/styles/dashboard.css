@@ -1,0 +1,59 @@
+/* Fondo con degradado */
+.dashboard-background {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #31487a, #d9e1f1);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-top: 80px; /* espacio para el header */
+}
+
+/* Contenedor principal */
+.dashboard-container {
+  text-align: center;
+  color: #fff;
+  max-width: 700px;
+}
+
+/* Título */
+.dashboard-container h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.dashboard-container h1 span {
+  color: #31487a;
+}
+
+/* Subtítulo */
+.dashboard-container p {
+  font-size: 1.1rem;
+  color: #d9e1f1;
+  margin-bottom: 30px;
+}
+
+/* Card */
+.dashboard-card {
+  background: rgba(25, 35, 56, 0.9);
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+.dashboard-card h2 {
+  margin-bottom: 10px;
+  color: #8fb3e2;
+}
+.dashboard-card button {
+  margin-top: 15px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #31487a, #1e2e4f);
+  color: white;
+  cursor: pointer;
+  font-weight: 600;
+}
+.dashboard-card button:hover {
+  background: linear-gradient(135deg, #1e2e4f, #192338);
+}
+
